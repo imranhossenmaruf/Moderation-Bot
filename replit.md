@@ -91,6 +91,31 @@ Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used b
 
 Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
 
+### `bot/` (Telegram Bot)
+
+Full-featured Telegram group management bot written in Python using `python-telegram-bot==21.6`.
+
+- Entry point: `run_bot.py` → `bot/main.py`
+- Database: SQLite via `aiosqlite` at `bot/bot_data.db`
+- Handlers in `bot/handlers/`:
+  - `moderation.py` — ban, unban, mute, unmute, kick, warn, warns, resetwarns, del
+  - `locks.py` — /lock and /unlock (links, media)
+  - `captcha.py` — math captcha for new members (60s timeout)
+  - `welcome.py` — custom welcome messages with {name}/{username}/{chat}
+  - `rules.py` — /setrules, /rules
+  - `broadcast.py` — owner-only broadcast to all users/groups
+  - `stats.py` — /stats (owner only)
+  - `language.py` — /language (English/Bangla)
+  - `nightmode.py` — scheduled chat restriction during night hours
+  - `autodel.py` — auto-delete messages after N seconds
+  - `logchannel.py` — /setlog to configure per-group log channels
+  - `customcmds.py` — /setcmd to create custom commands
+  - `antispam.py` — duplicate detection and speed limiting
+
+Environment variables: `BOT_TOKEN`, `OWNER_ID`, `LOG_CHANNEL_ID`
+
+Workflow: "Telegram Bot" — `python run_bot.py`
+
 ### `scripts` (`@workspace/scripts`)
 
 Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.

@@ -44,6 +44,19 @@ Thumbs.db
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
 
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+
+# SQLite DB
+bot/bot_data.db
+*.db
+
 # Replit
 .cache/
 .local/
